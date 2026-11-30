@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rehan Babu ❤️</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg,#ff758c,#ffb6c1,#8e44ad);
+}
+
+.card {
+  width: 90%;
+  max-width: 400px;
+  min-height: 480px;
+  background: #fff5f7;
+  border-radius: 25px;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 15px 50px #6b174b66;
+  position: relative;
+  z-index: 2;
+}
+
+h1 { color: #e91e63; }
+
+.subtitle {
+  color: #a34b68;
+  font-size: 17px;
+}
+
+.envelope {
+  width: 200px;
+  height: 130px;
+  background: #ff6b81;
+  margin: 55px auto 30px;
+  position: relative;
+  cursor: pointer;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px #d64a6c55;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-top: 75px solid #ff91a4;
+  transform-origin: top;
+  transition: transform 0.8s;
+  z-index: 3;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+.envelope:after {
+  content: "❤️";
+  position: absolute;
+  top: 45px;
+  left: 85px;
+  font-size: 30px;
+}
+
+.letter {
+  display: none;
+  color: #d6336c;
+  font-size: 21px;
+  line-height: 1.6;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+button {
+  border: none;
+  border-radius: 25px;
+  background: #e91e63;
+  color: white;
+  padding: 12px 23px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 8px;
+}
+
+button:hover { background: #ad1457; }
+
+#typed {
+  min-height: 65px;
+  font-size: 23px;
+  font-weight: bold;
+  color: #e91e63;
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  animation: float 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.small {
+  font-size: 14px;
+  color: #a34b68;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>For Rehan Babu 🌹</h1>
+  <p class="subtitle">A little surprise made with love ❤️</p>
+
+  <div class="envelope" id="envelope" onclick="openLetter()"></div>
+
+  <p id="hint">Tap the envelope to open your surprise 💌</p>
+
+  <div class="letter" id="letter">
+    <div id="typed"></div>
+    <p>
+      Distance may keep us apart,<br>
+      but you are always in my thoughts. 🥺
+    </p>
+    <p>Take care, Rehan Babu! ❤️</p>
+    <p>Sending you lots of hugs! 🤗</p>
+  </div>
+
+  <button onclick="openLetter()">Open My Letter 💌</button>
+  <button onclick="toggleMusic()" id="musicBtn">♫ Play Music</button>
+
+  <p class="small">Made with lots of love ❤️</p>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let opened = false;
+let musicPlaying = false;
+
+function openLetter() {
+  if (opened) return;
+  opened = true;
+
+  document.getElementById("envelope").classList.add("open");
+  document.getElementById("letter").style.display = "block";
+  document.getElementById("hint").style.display = "none";
+
+  let message = "I MISS YOU, REHAN BABU! ❤️🥹";
+  let i = 0;
+
+  function type() {
+    if (i < message.length) {
+      document.getElementById("typed").innerHTML += message.charAt(i);
+      i++;
+      setTimeout(type, 100);
+    }
+  }
+  type();
+}
+
+function toggleMusic() {
+  let music = document.getElementById("music");
+  let btn = document.getElementById("musicBtn");
+
+  if (!musicPlaying) {
+    music.play().then(() => {
+      musicPlaying = true;
+      btn.innerHTML = "♫ Pause Music";
+    }).catch(() => alert("Please try again to play music."));
+  } else {
+    music.pause();
+    musicPlaying = false;
+    btn.innerHTML = "♫ Play Music";
+  }
+}
+
+// Floating hearts
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💕","💗","💖","🌹"][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (18+Math.random()*20)+"px";
+  heart.style.animationDuration = (4+Math.random()*5)+"s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 9000);
+}, 400);
+</script>
+
+</body>
+</html>
